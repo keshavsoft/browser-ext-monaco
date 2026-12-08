@@ -24,7 +24,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "package": "node publish.js"
+    "package": "node publish.js",
+    "build:extension": "vite build --config vite.extension.config.js",
+    "package:v5": "node extension/v5/publish.js"
   },
   "keywords": [
     "dom-to-json",
@@ -37,6 +39,10 @@
   "author": "KeshavSoft",
   "license": "MIT",
   "devDependencies": {
+    "vite": "^6.4.1",
+    "adm-zip": "^0.5.16"
   },
-  "dependencies": {}
+  "dependencies": {
+    "monaco-editor": "^0.52.2"
+  }
 }

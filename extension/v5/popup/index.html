@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tag to JSON · Monaco Editor</title>
+  <link rel="stylesheet" href="./styles/index.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">KeshavSoft · Browser Extension V5</div>
+      <h1>Tag to JSON</h1>
+      <p>Extract a page element and edit its declarative JSON specification.</p>
+    </div>
+    <div class="toolbar-actions">
+      <button id="refreshButton" class="button secondary" type="button">Refresh IDs</button>
+      <button id="extractButton" class="button primary" type="button">Extract selected</button>
+      <button id="fullPageButton" class="button secondary" type="button">Extract full page</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls">
+      <label for="elementSelect">Page element</label>
+      <select id="elementSelect">
+        <option value="">Scanning page elements…</option>
+      </select>
+      <span id="elementCount" class="muted">Scanning…</span>
+      <span id="status" class="status" role="status">Starting Monaco…</span>
+    </section>
+
+    <section class="editor-panel">
+      <div class="editor-heading">
+        <div>
+          <h2>JSON specification</h2>
+          <span>Monaco Editor · JSON language service</span>
+        </div>
+        <div class="editor-actions">
+          <button id="copyButton" class="button secondary" type="button">Copy JSON</button>
+          <button id="downloadButton" class="button secondary" type="button">Download JSON</button>
+        </div>
+      </div>
+      <div id="jsonEditor" class="editor-host" aria-label="Extracted JSON specification editor"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/index.js"></script>
+</body>
+</html>
