@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tag to JSON · Monaco Editor V6</title>
+  <link rel="stylesheet" href="./bs5.css">
+  <link rel="stylesheet" href="./styles/index.css">
+</head>
+<body class="bg-light">
+  <header class="navbar navbar-dark bg-primary px-3 py-3">
+    <div class="container-fluid">
+      <div>
+        <div class="small text-white-50 fw-semibold">KeshavSoft · Browser Extension V6</div>
+        <h1 class="h4 text-white mb-0">Tag to JSON</h1>
+        <div class="small text-white-50">Extract a page element and edit its declarative JSON specification.</div>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button id="refreshButton" class="btn btn-outline-light btn-sm" type="button">Refresh IDs</button>
+        <button id="extractButton" class="btn btn-light btn-sm text-primary" type="button">Extract selected</button>
+        <button id="fullPageButton" class="btn btn-outline-light btn-sm" type="button">Extract full page</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-fluid py-3 d-flex flex-column flex-grow-1">
+    <section class="card mb-3">
+      <div class="card-body d-flex flex-wrap align-items-center gap-3">
+        <label for="elementSelect" class="form-label fw-semibold mb-0">Page element</label>
+        <select id="elementSelect" class="form-select" aria-label="Page element">
+          <option value="">Scanning page elements…</option>
+        </select>
+        <span id="elementCount" class="text-secondary small">Scanning…</span>
+        <span id="status" class="small ms-auto" role="status">Starting Monaco…</span>
+      </div>
+    </section>
+
+    <section class="card flex-grow-1 editor-panel">
+      <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2 bg-white">
+        <div>
+          <h2 class="h6 mb-1">JSON specification</h2>
+          <span class="text-secondary small">Monaco Editor · JSON language service</span>
+        </div>
+        <div class="d-flex gap-2">
+          <button id="copyButton" class="btn btn-outline-secondary btn-sm" type="button">Copy JSON</button>
+          <button id="downloadButton" class="btn btn-outline-secondary btn-sm" type="button">Download JSON</button>
+        </div>
+      </div>
+      <div id="jsonEditor" class="editor-host" aria-label="Extracted JSON specification editor"></div>
+    </section>
+  </main>
+  <script type="module" src="./js/index.js"></script>
+</body>
+</html>
